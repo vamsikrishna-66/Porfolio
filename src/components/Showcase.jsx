@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import TiltCard from './TiltCard';
 import { ExternalLink, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion as Motion } from 'framer-motion';
 
 const GithubIcon = ({ size = 24, color = "currentColor" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -10,6 +10,29 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 );
 
 const projects = [
+  {
+    title: "Cloud Video Processing Platform",
+    tech: ["Python", "FastAPI", "FFmpeg", "Celery", "Redis", "AWS S3"],
+    desc: "Upload a video once and generate multiple playback resolutions, HLS playlists, and a preview thumbnail. Each rendition has a durable job state, so a failed task can be retried independently of completed media.",
+    bullets: [
+      "Transcode source video into 360p, 720p, and 1080p renditions when supported by the source resolution.",
+      "Dispatch independent rendering jobs through Celery and Redis and publish completed HLS segments.",
+      "Use either local object storage or an Amazon S3 adapter, with persistent job state and lease-based recovery.",
+      "Verify video processing, playback, retries, and resume behavior with automated tests."
+    ],
+    github: "https://github.com/vamsikrishna-66/cloud-video-processing-platform"
+  },
+  {
+    title: "RAG Evaluation Lab",
+    tech: ["Python", "BM25", "Ollama", "Retrieval Evaluation"],
+    desc: "A small retrieval evaluation tool for testing how reliably a language model can retrieve support knowledge and cite the passages used in its answers.",
+    bullets: [
+      "Rank passages with BM25 and compare retrieval against labeled sample queries.",
+      "Measure recall and reciprocal rank across the evaluation corpus.",
+      "Reject generated answers containing citations outside the retrieved context."
+    ],
+    github: "https://github.com/vamsikrishna-66/rag-eval-lab"
+  },
   {
     title: "AI Interview Coach",
     tech: ["Python", "LLaMA", "Gemini API", "React", "FastAPI", "RAG", "T5"],
@@ -168,7 +191,7 @@ const Showcase = () => {
       <section className="archive-section" id="projects">
         <div className="section-header">
           <span className="index-number">(01)</span>
-          <h2 className="section-title">Open Source Frameworks</h2>
+          <h2 className="section-title">Projects</h2>
         </div>
         
         {/* Changed to a dense 3 column grid to look less empty and remove images */}
@@ -221,14 +244,14 @@ const Showcase = () => {
       {/* 85% Expanding Modal Overlay without Image */}
       <AnimatePresence>
         {selectedItem && (
-          <motion.div 
+          <Motion.div
             className="modal-overlay"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelectedItem(null)}
           >
-            <motion.div 
+            <Motion.div
               className="modal-content text-only-modal"
               onClick={(e) => e.stopPropagation()}
               initial={{ scale: 0.9, y: 50, opacity: 0 }}
@@ -268,8 +291,8 @@ const Showcase = () => {
                     </ul>
                 )}
               </div>
-            </motion.div>
-          </motion.div>
+            </Motion.div>
+          </Motion.div>
         )}
       </AnimatePresence>
 
