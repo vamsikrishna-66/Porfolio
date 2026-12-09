@@ -67,7 +67,7 @@ const projects = [
       "Optimized query routing with integrated Bloom Filters, achieving a 90% reduction in unnecessary disk reads during cache misses.",
       "Engineered efficient batched log replication via gRPC, spiking total cluster throughput by 25% under heavy concurrent load."
     ],
-    github: "https://github.com/vamsikrishna-66"
+    github: "https://github.com/vamsikrishna-66/Full-Distributed-Key-Value-Store-with-Replication-and-Storage-Optimization"
   },
   {
     title: "Scalable File Storage Backend",
