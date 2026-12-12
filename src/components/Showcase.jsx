@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Circuit Crates",
+    tech: ["Unity", "C#", "2D Grid", "Game State"],
+    desc: "A workshop puzzle game where players restore power by pushing crates onto marked sockets. Six levels introduce different layouts, with undo and reset to try another route.",
+    bullets: [
+      "Represent levels as character grids and track walls, crates, and targets separately from rendering.",
+      "Store a snapshot after each successful move so players can undo a push.",
+      "Unlock workshops in sequence and save the fewest moves locally."
+    ],
+    github: "https://github.com/vamsikrishna-66/circuit-crates"
+  },
+  {
     title: "Cloud Video Processing Platform",
     tech: ["Python", "FastAPI", "FFmpeg", "Celery", "Redis", "AWS S3"],
     desc: "Upload a video once and generate multiple playback resolutions, HLS playlists, and a preview thumbnail. Each rendition has a durable job state, so a failed task can be retried independently of completed media.",
