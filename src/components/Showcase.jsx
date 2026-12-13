@@ -179,13 +179,30 @@ const Showcase = () => {
   const [selectedItem, setSelectedItem] = useState(null);
 
   useEffect(() => {
-    if (selectedItem) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    if (!selectedItem) return;
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    const dialog = document.getElementById('showcase-details');
+    const close = dialog.querySelector('button');
+    const last = dialog.querySelector('a') || close;
+    document.body.style.overflow = 'hidden';
+    close.focus({ preventScroll: true });
+
+    function handleKey(event) {
+      if (event.key === 'Escape') setSelectedItem(null);
+      if (event.key !== 'Tab') return;
+      const boundary = event.shiftKey ? close : last;
+      if (document.activeElement === boundary || !dialog.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : close).focus();
+      }
     }
+
+    document.addEventListener('keydown', handleKey);
     return () => {
-      document.body.style.overflow = '';
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = overflow;
+      previous?.focus({ preventScroll: true });
     };
   }, [selectedItem]);
 
@@ -223,7 +240,11 @@ const Showcase = () => {
                 <div className="tech-stack small-stack" style={{ marginBottom: '1rem' }}>
                   {proj.tech.map(t => <span key={t} className="tech-pill">{t}</span>)}
                 </div>
-                <p className="click-to-view showcase-explore">Click to explore abstract ▹</p>
+                <button type="button" className="click-to-view showcase-explore"
+                  aria-haspopup="dialog" aria-label={`View project for ${proj.title}`}
+                  style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
+                  View project ▹
+                </button>
               </div>
             </TiltCard>
           ))}
@@ -245,7 +266,11 @@ const Showcase = () => {
                  <p className="dense-desc" style={{ marginBottom: "1rem" }}>
                    {exp.desc ? exp.desc.split('.')[0] + '.' : ''}
                  </p>
-                 <p className="click-to-view exp-explore">Click to view details ▹</p>
+                 <button type="button" className="click-to-view exp-explore"
+                  aria-haspopup="dialog" aria-label={`View experience for ${exp.company}`}
+                  style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }}>
+                  View experience ▹
+                </button>
               </div>
             </TiltCard>
           ))}
@@ -263,6 +288,7 @@ const Showcase = () => {
             onClick={() => setSelectedItem(null)}
           >
             <Motion.div
+              id="showcase-details" role="dialog" aria-modal="true" aria-labelledby="showcase-title"
               className="modal-content text-only-modal"
               onClick={(e) => e.stopPropagation()}
               initial={{ scale: 0.9, y: 50, opacity: 0 }}
@@ -270,12 +296,12 @@ const Showcase = () => {
               exit={{ scale: 0.95, y: -20, opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
             >
-              <button className="modal-close" onClick={() => setSelectedItem(null)}>
+              <button aria-label="Close details" className="modal-close" onClick={() => setSelectedItem(null)}>
                 <X size={24} />
               </button>
               
               <div className="modal-body centered-body">
-                <h2 className="modal-title">{selectedItem.title || selectedItem.role}</h2>
+                <h2 id="showcase-title" className="modal-title">{selectedItem.title || selectedItem.role}</h2>
                 {selectedItem.company && <h3 className="modal-subtitle">@ {selectedItem.company}</h3>}
                 
                 {selectedItem.date && <p className="exp-date" style={{marginBottom: '2rem', textAlign: 'center'}}>{selectedItem.date}</p>}
