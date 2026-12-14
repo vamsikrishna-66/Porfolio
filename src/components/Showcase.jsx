@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Incident Catalog MCP",
+    tech: ["Python", "Model Context Protocol", "stdio"],
+    desc: "A read-only server lets an assistant filter incidents, inspect a report, and summarize a sample incident catalog. Each tool logs its operation and result count or lookup status separately from the protocol stream.",
+    bullets: [
+      "Expose three tools for listing, looking up, and grouping incident records.",
+      "Send diagnostics to stderr so clients can read protocol messages on stdout.",
+      "Exercise tool discovery, filters, grouped counts, and invalid inputs through a subprocess smoke test."
+    ],
+    github: "https://github.com/vamsikrishna-66/incident-catalog-mcp"
+  },
+  {
     title: "Circuit Crates",
     tech: ["Unity", "C#", "2D Grid", "Game State"],
     desc: "A workshop puzzle game where players restore power by pushing crates onto marked sockets. Six levels introduce different layouts, with undo and reset to try another route.",
