@@ -187,6 +187,12 @@ const experiences = [
 
 
 const Showcase = () => {
+  const [query, setQuery] = useState('');
+  const terms = query.toLowerCase().trim().split(/\s+/);
+  const matches = projects.filter(({ title, tech, desc }) => {
+    const text = [title, ...tech, desc].join(' ').toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
   const [selectedItem, setSelectedItem] = useState(null);
 
   useEffect(() => {
@@ -233,13 +239,27 @@ const Showcase = () => {
           <h2 className="section-title">Projects</h2>
         </div>
         
-        {/* Changed to a dense 3 column grid to look less empty and remove images */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
+          <input type="search" className="glass-input" value={query}
+            style={{ flex: '1 1 18rem', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}
+            aria-label="Search projects by name, technology or description"
+            placeholder="Search projects or technologies"
+            onChange={event => setQuery(event.target.value)} />
+          <span role="status">
+            {matches.length ? `${matches.length} of ${projects.length} projects` : 'No matching projects'}
+          </span>
+          {query && (
+            <button type="button" className="glass-btn" onClick={() => setQuery('')}>
+              Clear search
+            </button>
+          )}
+        </div>
         <div className="grid-stack grid-dense">
-          {projects.map((proj, idx) => (
-            <TiltCard key={idx} onClick={() => setSelectedItem(proj)} className="showcase-card dense-card" height="300px">
+          {matches.map((proj) => (
+            <TiltCard key={proj.github} onClick={() => setSelectedItem(proj)} className="showcase-card dense-card" height="300px">
               <div className="card-top-bar">
                 <span className="project-category">Repository / Code</span>
-                <a href={proj.github} className="ext-icon" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} title="Open project in GitHub">
+                <a href={proj.github} className="ext-icon" target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} title="Open project in GitHub" aria-label={`Open ${proj.title} on GitHub`}>
                     <GithubIcon size={20} />
                 </a>
               </div>
