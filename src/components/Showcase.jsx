@@ -11,6 +11,28 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Selective Route",
+    tech: ["Python", "Model Evaluation", "Classification"],
+    desc: "Decide which support tickets a classifier can route automatically and which need human review. The tool selects a confidence threshold on labeled examples and evaluates it on a separate holdout set.",
+    bullets: [
+      "Compare accuracy, coverage, and review volume across support channels.",
+      "On the synthetic holdout, the selected threshold accepted 80 of 100 tickets and routed 78 correctly.",
+      "Both errors occurred in chat, a difference hidden by the overall accuracy."
+    ],
+    github: "https://github.com/vamsikrishna-66/selective-route"
+  },
+  {
+    title: "LLM Inference Gateway",
+    tech: ["Python", "FastAPI", "Ollama", "Redis", "Docker Compose"],
+    desc: "Stream local model responses to web clients as server-sent events. The gateway manages demand across instances and can retry on a second Ollama server before the first output reaches the client.",
+    bullets: [
+      "Translate newline-delimited JSON from Ollama into a live event stream.",
+      "Share request limits through Redis and bound the number of active and queued requests per process.",
+      "Hold each active slot until streaming ends and close the upstream connection."
+    ],
+    github: "https://github.com/vamsikrishna-66/llm-inference-gateway"
+  },
+  {
     title: "Incident Catalog MCP",
     tech: ["Python", "Model Context Protocol", "stdio"],
     desc: "A read-only server lets an assistant filter incidents, inspect a report, and summarize a sample incident catalog. Each tool logs its operation and result count or lookup status separately from the protocol stream.",
