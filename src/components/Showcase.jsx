@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Aisle Shift",
+    tech: ["JavaScript", "Game AI", "Multi-agent Pathfinding", "A*"],
+    desc: "Edit a warehouse layout and watch robots negotiate a narrow aisle. Step through their coordinated moves to see how waiting or pulling into a side bay prevents a collision.",
+    bullets: [
+      "Compare independent shortest routes with a joint plan for two or three robots.",
+      "Detect shared cells and head-on swaps, then minimize the time until every robot is docked.",
+      "Matched exhaustive breadth-first search on all 360 placements of two robots and two docks on a 2 × 3 grid."
+    ],
+    github: "https://github.com/vamsikrishna-66/aisle-shift"
+  },
+  {
     title: "Selective Route",
     tech: ["Python", "Model Evaluation", "Classification"],
     desc: "Decide which support tickets a classifier can route automatically and which need human review. The tool selects a confidence threshold on labeled examples and evaluates it on a separate holdout set.",
@@ -211,8 +222,8 @@ const experiences = [
 const Showcase = () => {
   const [query, setQuery] = useState('');
   const terms = query.toLowerCase().trim().split(/\s+/);
-  const matches = projects.filter(({ title, tech, desc }) => {
-    const text = [title, ...tech, desc].join(' ').toLowerCase();
+  const matches = projects.filter(({ title, tech, desc, bullets = [] }) => {
+    const text = [title, ...tech, desc, ...bullets].join(' ').toLowerCase();
     return terms.every(term => text.includes(term));
   });
   const [selectedItem, setSelectedItem] = useState(null);
