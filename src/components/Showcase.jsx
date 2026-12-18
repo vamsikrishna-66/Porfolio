@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "AsOf Ledger",
+    tech: ["Python", "SQLite", "ML", "Data Engineering"],
+    desc: "Rebuild training data using only the values available when each prediction was made. Compare event time with arrival time to catch data leakage from late updates and corrections.",
+    bullets: [
+      "Index unsorted JSON Lines in SQLite and stream enriched predictions in input order.",
+      "Distinguish expired, cleared and unavailable features in a separate audit record.",
+      "The sample catches two late revisions across three predictions and can flag them in CI."
+    ],
+    github: "https://github.com/vamsikrishna-66/asof-ledger"
+  },
+  {
     title: "Aisle Shift",
     tech: ["JavaScript", "Game AI", "Multi-agent Pathfinding", "A*"],
     desc: "Edit a warehouse layout and watch robots negotiate a narrow aisle. Step through their coordinated moves to see how waiting or pulling into a side bay prevents a collision.",
@@ -219,11 +230,14 @@ const experiences = [
 ];
 
 
+const normalizeSearch = value => value.toLowerCase().replace(/[-_]+/g, ' ').trim();
+
 const Showcase = () => {
+  const searchInput = React.useRef(null);
   const [query, setQuery] = useState('');
-  const terms = query.toLowerCase().trim().split(/\s+/);
-  const matches = projects.filter(({ title, tech, desc, bullets = [] }) => {
-    const text = [title, ...tech, desc, ...bullets].join(' ').toLowerCase();
+  const terms = normalizeSearch(query).split(/\s+/);
+  const matches = projects.filter(({ title, tech, desc, github, bullets = [] }) => {
+    const text = normalizeSearch([title, github.split('/').pop(), ...tech, desc, ...bullets].join(' '));
     return terms.every(term => text.includes(term));
   });
   const [selectedItem, setSelectedItem] = useState(null);
@@ -273,7 +287,7 @@ const Showcase = () => {
         </div>
         
         <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.5rem' }}>
-          <input type="search" className="glass-input" value={query}
+          <input ref={searchInput} type="search" className="glass-input" value={query}
             style={{ flex: '1 1 18rem', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}
             aria-label="Search projects by name, technology or description"
             placeholder="Search projects or technologies"
@@ -282,7 +296,10 @@ const Showcase = () => {
             {matches.length ? `${matches.length} of ${projects.length} projects` : 'No matching projects'}
           </span>
           {query && (
-            <button type="button" className="glass-btn" onClick={() => setQuery('')}>
+            <button type="button" className="glass-btn" onClick={() => {
+              setQuery('');
+              searchInput.current?.focus({ preventScroll: true });
+            }}>
               Clear search
             </button>
           )}
