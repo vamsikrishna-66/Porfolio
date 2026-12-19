@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "CIDR Room",
+    tech: ["Python", "IPv4", "IPv6", "Cloud Networking"],
+    desc: "Check whether a deployment fits in a network before provisioning subnets. The planner accounts for existing reservations and shows where address fragmentation prevents a request from fitting.",
+    bullets: [
+      "Allocate larger subnets first and split the smallest available block that fits.",
+      "Return a complete allocation or identify the first request that runs out of space.",
+      "Tested every one of the 256 reservation patterns in an eight-address network."
+    ],
+    github: "https://github.com/vamsikrishna-66/cidr-room"
+  },
+  {
     title: "AsOf Ledger",
     tech: ["Python", "SQLite", "ML", "Data Engineering"],
     desc: "Rebuild training data using only the values available when each prediction was made. Compare event time with arrival time to catch data leakage from late updates and corrections.",
