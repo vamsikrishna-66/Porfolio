@@ -11,6 +11,26 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Split Sentry",
+    tech: ["Python", "ML", "Data Engineering"],
+    desc: "Find training and evaluation records connected by a shared speaker or recording. Trace each connection before deciding which examples to move.",
+    bullets: [
+      "Group related rows across multiple identifiers and preview the new split sizes.",
+      "Check the fewest moves needed against exhaustive searches on 100 generated datasets."
+    ],
+    github: "https://github.com/vamsikrishna-66/split-sentry"
+  },
+  {
+    title: "Fleet Runner",
+    tech: ["Go", "Python", "Redis", "React", "TypeScript"],
+    desc: "Follow a test run from dispatch through retries. The dashboard keeps the original failure visible even when the next attempt succeeds.",
+    bullets: [
+      "Recover abandoned jobs after a worker exits and reject stale acknowledgments.",
+      "Stop after three attempts and surface the failure in the execution history."
+    ],
+    github: "https://github.com/vamsikrishna-66/fleet-runner"
+  },
+  {
     title: "CIDR Room",
     tech: ["Python", "IPv4", "IPv6", "Cloud Networking"],
     desc: "Check whether a deployment fits in a network before provisioning subnets. The planner accounts for existing reservations and shows where address fragmentation prevents a request from fitting.",
