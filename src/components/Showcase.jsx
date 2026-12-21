@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Pad Budget",
+    tech: ["Python", "ML", "Inference", "Dynamic Programming"],
+    desc: "Group short queries and long documents into embedding batches that fit a token budget. Compare padding with first-in, first-out processing before allocating tensors.",
+    bullets: [
+      "Keep the batch count low, then minimize padding and restore the original result order.",
+      "On eight sample inputs, both plans used two batches. Padding fell from 468 slots to 52.",
+      "Checked the planner against every grouping of each of 243 five-row inputs."
+    ],
+    github: "https://github.com/vamsikrishna-66/pad-budget"
+  },
+  {
     title: "Split Sentry",
     tech: ["Python", "ML", "Data Engineering"],
     desc: "Find training and evaluation records connected by a shared speaker or recording. Trace each connection before deciding which examples to move.",
