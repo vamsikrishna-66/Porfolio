@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Quorum Waves",
+    tech: ["Python", "Distributed Systems", "Cloud Infrastructure"],
+    desc: "Find which machines can reboot together when services share hosts. The planner keeps a majority of each service’s voters online and accounts for existing outages.",
+    bullets: [
+      "Show how many more votes each group can lose during a maintenance window.",
+      "Schedule four example hosts in two waves instead of the three needed by a first-fit plan.",
+      "Check the minimum wave count against exhaustive search on all 64 four-host conflict graphs."
+    ],
+    github: "https://github.com/vamsikrishna-66/quorum-waves"
+  },
+  {
     title: "Pad Budget",
     tech: ["Python", "ML", "Inference", "Dynamic Programming"],
     desc: "Group short queries and long documents into embedding batches that fit a token budget. Compare padding with first-in, first-out processing before allocating tensors.",
