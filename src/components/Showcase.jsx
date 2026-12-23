@@ -48,7 +48,7 @@ const projects = [
     desc: "Follow a test run from dispatch through retries. The dashboard keeps the original failure visible even when the next attempt succeeds.",
     bullets: [
       "Recover abandoned jobs after a worker exits and reject stale acknowledgments.",
-      "Stop after three attempts and surface the failure in the execution history."
+      "Retry a dispatch after a lost response. In a concurrency test, 32 submissions with one request key created one job."
     ],
     github: "https://github.com/vamsikrishna-66/fleet-runner"
   },
