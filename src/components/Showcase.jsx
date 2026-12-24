@@ -11,6 +11,17 @@ const GithubIcon = ({ size = 24, color = "currentColor" }) => (
 
 const projects = [
   {
+    title: "Chunk Vault",
+    tech: ["C++", "SQLite", "OpenSSL", "Linux"],
+    desc: "Back up files by storing shared chunks once. A read-only audit checks whether each backup can be reconstructed and whether the storage engine counts shared chunks correctly.",
+    bullets: [
+      "Catch reordered chunks with a whole-file checksum before publishing a restore.",
+      "Reclaim unused chunks while retaining the data other backups still need.",
+      "Two versions of a file with a six-byte insertion used 527,683 bytes of chunk data for 1,024,006 bytes of file content."
+    ],
+    github: "https://github.com/vamsikrishna-66/chunk-vault"
+  },
+  {
     title: "Quorum Waves",
     tech: ["Python", "Distributed Systems", "Cloud Infrastructure"],
     desc: "Find which machines can reboot together when services share hosts. The planner keeps a majority of each service’s voters online and accounts for existing outages.",
