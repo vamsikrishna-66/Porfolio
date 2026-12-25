@@ -48,8 +48,8 @@ const projects = [
     tech: ["Python", "ML", "Data Engineering"],
     desc: "Find training and evaluation records connected by a shared speaker or recording. Trace each connection before deciding which examples to move.",
     bullets: [
-      "Group related rows across multiple identifiers and preview the new split sizes.",
-      "Check the fewest moves needed against exhaustive searches on 100 generated datasets."
+      "Keep training and test counts fixed while moving the fewest records. Flag impossible splits before writing a file.",
+      "Checked 300 fixed-size cases and 100 unrestricted cases against exhaustive search."
     ],
     github: "https://github.com/vamsikrishna-66/split-sentry"
   },
