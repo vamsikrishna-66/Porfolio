@@ -296,14 +296,21 @@ const experiences = [
 
 const normalizeSearch = value => value.toLowerCase().replace(/[-_]+/g, ' ').trim();
 
+const technologies = [...new Set(projects.flatMap(project => project.tech))]
+  .sort((a, b) => a.localeCompare(b, 'en'));
+
 const Showcase = () => {
   const searchInput = React.useRef(null);
   const [query, setQuery] = useState('');
+  const [technology, setTechnology] = useState('');
   const terms = normalizeSearch(query).split(/\s+/);
-  const matches = projects.filter(({ title, tech, desc, github, bullets = [] }) => {
+  const results = projects.filter(({ title, tech, desc, github, bullets = [] }) => {
     const text = normalizeSearch([title, github.split('/').pop(), ...tech, desc, ...bullets].join(' '));
     return terms.every(term => text.includes(term));
   });
+  const matches = technology
+    ? results.filter(project => project.tech.includes(technology))
+    : results;
   const [selectedItem, setSelectedItem] = useState(null);
 
   useEffect(() => {
@@ -356,15 +363,26 @@ const Showcase = () => {
             aria-label="Search projects by name, technology or description"
             placeholder="Search projects or technologies"
             onChange={event => setQuery(event.target.value)} />
+          <select className="glass-input" aria-label="Filter by exact technology"
+            style={{ maxWidth: '100%', minWidth: 0, colorScheme: 'dark', cursor: 'pointer' }}
+            value={technology} onChange={event => setTechnology(event.target.value)}>
+            <option value="">All technologies ({results.length})</option>
+            {technologies.map(tag => (
+              <option key={tag} value={tag}>
+                {tag} ({results.filter(project => project.tech.includes(tag)).length})
+              </option>
+            ))}
+          </select>
           <span role="status">
             {matches.length ? `${matches.length} of ${projects.length} projects` : 'No matching projects'}
           </span>
-          {query && (
+          {(query || technology) && (
             <button type="button" className="glass-btn" onClick={() => {
               setQuery('');
+              setTechnology('');
               searchInput.current?.focus({ preventScroll: true });
             }}>
-              Clear search
+              {technology ? 'Clear filters' : 'Clear search'}
             </button>
           )}
         </div>
