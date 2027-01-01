@@ -69,7 +69,7 @@ const projects = [
     desc: "Check whether a deployment fits in a network before provisioning subnets. The planner accounts for existing reservations and shows where address fragmentation prevents a request from fitting.",
     bullets: [
       "Allocate larger subnets first and split the smallest available block that fits.",
-      "Return a complete allocation or identify the first request that runs out of space.",
+      "Compare how many subnets of each size still fit and distinguish fragmentation from an address shortage.",
       "Tested every one of the 256 reservation patterns in an eight-address network."
     ],
     github: "https://github.com/vamsikrishna-66/cidr-room"
